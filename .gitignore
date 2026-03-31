@@ -13,3 +13,24 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# iOS
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+iosApp/Pods/
+iosApp/*.xcworkspace
+iosApp/*.xcuserdata
+iosApp/iosApp.xcodeproj/project.xcworkspace/
+iosApp/iosApp.xcodeproj/xcuserdata/
+iosApp/DerivedData/
+iosApp/iosApp.app/
+iosApp/iosApp.xcarchive/
+
+# CocoaPods
+iosApp/Podfile.lock
+iosApp/Pods/

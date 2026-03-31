@@ -1,4 +1,4 @@
-package com.example.afinal.commonMain
+package com.example.final2.commonMain
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
