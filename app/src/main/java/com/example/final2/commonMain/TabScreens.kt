@@ -17,7 +17,6 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 
-// Tab 1 Screens
 class Screen1A : Screen {
     @Composable
     override fun Content() {
@@ -66,7 +65,6 @@ class Screen1B : Screen {
     }
 }
 
-// Tab 2 Screens
 class Screen2A : Screen {
     @Composable
     override fun Content() {
@@ -114,8 +112,6 @@ class Screen2B : Screen {
         }
     }
 }
-
-// Tab 3 Screens
 class Screen3A : Screen {
     @Composable
     override fun Content() {

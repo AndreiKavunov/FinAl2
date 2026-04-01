@@ -3,7 +3,11 @@ package com.example.final2.commonMain
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -12,52 +16,42 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import cafe.adriel.voyager.navigator.Navigator
+import cafe.adriel.voyager.navigator.tab.CurrentTab
+import cafe.adriel.voyager.navigator.tab.TabNavigator
 import cafe.adriel.voyager.transitions.SlideTransition
 
 @Composable
 fun AppRoot() {
-    var selectedTabIndex by remember { mutableIntStateOf(0) }
+    val tabs = listOf(Tab1(), Tab2(), Tab3())
 
-    Scaffold(
-        bottomBar = {
-            BottomNavigationBar(
-                onTabSelected = { index ->
-                    selectedTabIndex = index
-                },
-                selectedTabIndex = selectedTabIndex
-            )
-        }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            // Tab 1 Navigator
-            androidx.compose.runtime.key("tab1") {
-                Navigator(screen = Screen1A()) { navigator ->
-                    if (selectedTabIndex == 0) {
-                        SlideTransition(navigator = navigator)
+    TabNavigator(tabs.first()) { tabNavigator ->
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    tabs.forEach { tab ->
+                        NavigationBarItem(
+                            selected = tabNavigator.current == tab,
+                            onClick = { tabNavigator.current = tab },
+                            icon = {
+                                Icon(
+                                    imageVector = tab.icon,
+                                    contentDescription = tab.title
+                                )
+                            },
+                            label = {
+                                Text(tab.title)
+                            }
+                        )
                     }
                 }
             }
-
-            // Tab 2 Navigator
-            androidx.compose.runtime.key("tab2") {
-                Navigator(screen = Screen2A()) { navigator ->
-                    if (selectedTabIndex == 1) {
-                        SlideTransition(navigator = navigator)
-                    }
-                }
-            }
-
-            // Tab 3 Navigator
-            androidx.compose.runtime.key("tab3") {
-                Navigator(screen = Screen3A()) { navigator ->
-                    if (selectedTabIndex == 2) {
-                        SlideTransition(navigator = navigator)
-                    }
-                }
+        ) { paddingValues ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+            ) {
+                CurrentTab()
             }
         }
     }
