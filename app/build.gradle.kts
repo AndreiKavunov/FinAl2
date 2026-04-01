@@ -26,7 +26,8 @@ kotlin {
                 implementation(compose.material3)
                 implementation(compose.ui)
                 implementation(compose.components.resources)
-                
+                implementation(compose.materialIconsExtended)
+
                 val voyagerVersion = "1.1.0-beta02"
                 
                 // Navigator
