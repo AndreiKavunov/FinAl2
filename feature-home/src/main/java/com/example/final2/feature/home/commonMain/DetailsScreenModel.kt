@@ -1,4 +1,4 @@
-package com.example.final2.commonMain.homeScreen
+package com.example.final2.feature.home.commonMain
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope

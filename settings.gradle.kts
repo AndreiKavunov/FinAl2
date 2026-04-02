@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "FinAl2"
 include(":app")
- 
+include(":feature-home")
+  

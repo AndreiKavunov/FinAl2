@@ -12,7 +12,7 @@ import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import cafe.adriel.voyager.transitions.SlideTransition
-import com.example.final2.commonMain.homeScreen.HomeScreen
+import com.example.final2.feature.home.commonMain.HomeScreen
 
 
 // MainTab.kt

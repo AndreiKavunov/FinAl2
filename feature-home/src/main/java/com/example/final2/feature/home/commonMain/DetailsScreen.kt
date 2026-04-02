@@ -1,4 +1,4 @@
-package com.example.final2.commonMain.homeScreen
+package com.example.final2.feature.home.commonMain
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

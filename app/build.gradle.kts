@@ -47,6 +47,9 @@ kotlin {
                 
                 // Koin integration
                 implementation("cafe.adriel.voyager:voyager-koin:$voyagerVersion")
+
+                // Feature modules
+                implementation(project(":feature-home"))
             }
         }
         
