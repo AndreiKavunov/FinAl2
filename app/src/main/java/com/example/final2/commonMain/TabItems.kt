@@ -12,6 +12,7 @@ import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import cafe.adriel.voyager.transitions.SlideTransition
+import com.example.final2.commonMain.homeScreen.HomeScreen
 
 
 // MainTab.kt
@@ -41,7 +42,7 @@ abstract class MainTab : Tab {
 class Tab1 : MainTab() {
     override val icon = Icons.Default.Home
     override val title = "Home"
-    override val initialScreen: Screen = Screen1A()
+    override val initialScreen: Screen = HomeScreen()
     override val tabIndex: UShort = 0u
 }
 
