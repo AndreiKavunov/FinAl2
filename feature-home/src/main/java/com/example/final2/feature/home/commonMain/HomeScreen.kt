@@ -19,16 +19,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.koin.getScreenModel
+import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import org.koin.java.KoinJavaComponent.getKoin
 
 class HomeScreen : Screen {
     @Composable
     override fun Content() {
         // Жизненный цикл ScreenModel привязан к этому экрану
-        val screenModel: HomeScreenModel = rememberScreenModel { HomeScreenModel() }
-        val count by screenModel.count.collectAsState()
-        val isLoading by screenModel.isLoading.collectAsState()
+        val viewModel = koinScreenModel<HomeScreenModel>()
+        val count by viewModel.count.collectAsState()
+        val isLoading by viewModel.isLoading.collectAsState()
 
         val navigator = LocalNavigator.currentOrThrow
 
@@ -52,11 +55,11 @@ class HomeScreen : Screen {
                 modifier = Modifier.padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Button(onClick = { screenModel.decrement() }) {
+                Button(onClick = { viewModel.decrement() }) {
                     Text("-")
                 }
 
-                Button(onClick = { screenModel.increment() }) {
+                Button(onClick = { viewModel.increment() }) {
                     Text("+")
                 }
             }

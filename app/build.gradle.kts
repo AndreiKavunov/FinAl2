@@ -48,8 +48,11 @@ kotlin {
                 // Koin integration
                 implementation("cafe.adriel.voyager:voyager-koin:$voyagerVersion")
 
+                implementation("io.insert-koin:koin-android:3.5.6")
+
                 // Feature modules
                 implementation(project(":feature-home"))
+                implementation(project(":core-data"))
             }
         }
         
