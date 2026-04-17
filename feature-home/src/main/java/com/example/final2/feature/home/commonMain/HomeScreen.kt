@@ -16,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -30,7 +31,8 @@ fun HomeContent(component: HomeComponent) {
     ) {
         Text(
             text = "Count: $count",
-            style = MaterialTheme.typography.headlineLarge
+            style = MaterialTheme.typography.headlineLarge,
+            modifier = Modifier.testTag("countText")
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -47,7 +49,10 @@ fun HomeContent(component: HomeComponent) {
                 Text("-")
             }
 
-            Button(onClick = { component.increment() }) {
+            Button(
+                onClick = { component.increment() },
+                modifier = Modifier.testTag("incrementButton")
+            ) {
                 Text("+")
             }
         }
@@ -55,7 +60,8 @@ fun HomeContent(component: HomeComponent) {
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
-            onClick = { component.onNavigateToDetails() }
+            onClick = { component.onNavigateToDetails() },
+            modifier = Modifier.testTag("detailsButton")
         ) {
             Text("Go to Details")
         }

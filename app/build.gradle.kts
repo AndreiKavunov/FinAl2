@@ -50,6 +50,14 @@ kotlin {
             }
         }
         
+        val androidUnitTest by getting {
+            dependencies {
+                implementation(libs.junit)
+                implementation(libs.mockk)
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+            }
+        }
+        
         val commonTest by getting {
             dependencies {
                 implementation(libs.junit)
@@ -66,6 +74,17 @@ android {
         getByName("main") {
             manifest.srcFile("src/main/java/com/example/final2/androidMain/AndroidManifest.xml")
             res.srcDirs("src/main/java/com/example/final2/androidMain/res")
+        }
+        
+        getByName("androidTest") {
+            dependencies {
+                implementation(platform(libs.androidx.compose.bom))
+                implementation(libs.junit)
+                implementation(libs.androidx.compose.ui.test.junit4)
+                implementation(libs.androidx.compose.ui.test.manifest)
+                implementation(libs.mockk)
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+            }
         }
     }
 
@@ -95,5 +114,12 @@ android {
     buildFeatures {
         compose = true
     }
+    
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/LICENSE.md"
+            excludes += "/META-INF/LICENSE-notice.md"
+        }
+    }
 }
-
