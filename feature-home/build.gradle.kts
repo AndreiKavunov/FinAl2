@@ -28,12 +28,8 @@ kotlin {
                 implementation(compose.components.resources)
                 implementation(compose.materialIconsExtended)
                 implementation(libs.koin.core)
-
-                val voyagerVersion = "1.1.0-beta02"
-
-                implementation("cafe.adriel.voyager:voyager-navigator:$voyagerVersion")
-                implementation("cafe.adriel.voyager:voyager-screenmodel:$voyagerVersion")
-                implementation("cafe.adriel.voyager:voyager-koin:$voyagerVersion")
+                implementation(libs.decompose)
+                implementation(libs.decompose.compose)
 
                 implementation(project(":core-data"))
             }

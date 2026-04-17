@@ -14,39 +14,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.model.rememberScreenModel
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 
-data class DetailsScreen(val itemId: Int) : Screen {
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
-        val screenModel: DetailsScreenModel = rememberScreenModel {
-            DetailsScreenModel(itemId)
-        }
+@Composable
+fun DetailsContent(component: DetailsComponent) {
+    val data by component.data.collectAsState()
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "Details for item: $itemId",
-                style = MaterialTheme.typography.headlineMedium
-            )
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Details for item: ${component.itemId}",
+            style = MaterialTheme.typography.headlineMedium
+        )
 
-            Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-            val data by screenModel.data.collectAsState()
-            Text(text = data)
+        Text(text = data)
 
-            Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
-            Button(onClick = { navigator.pop() }) {
-                Text("Back")
-            }
+        Button(onClick = { component.onBack() }) {
+            Text("Back")
         }
     }
 }
+

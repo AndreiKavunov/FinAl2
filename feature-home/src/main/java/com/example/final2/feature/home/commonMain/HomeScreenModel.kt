@@ -1,8 +1,9 @@
 package com.example.final2.feature.home.commonMain
 
-import cafe.adriel.voyager.core.model.ScreenModel
-import cafe.adriel.voyager.core.model.screenModelScope
+import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.example.final2.core.data.repository.FaceRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -11,7 +12,9 @@ import kotlinx.coroutines.launch
 
 class HomeScreenModel(
     private val repository: FaceRepository
-) : ScreenModel {
+) : InstanceKeeper.Instance {
+
+    private val scope = CoroutineScope(SupervisorJob())
 
     private val _count = MutableStateFlow(0)
     val count: StateFlow<Int> = _count.asStateFlow()
@@ -24,7 +27,7 @@ class HomeScreenModel(
     }
 
     private fun loadInitialCount() {
-        screenModelScope.launch {
+        scope.launch {
             _isLoading.value = true
             val initialCount = repository.getCount()
             _count.value = initialCount
@@ -33,7 +36,7 @@ class HomeScreenModel(
     }
 
     fun increment() {
-        screenModelScope.launch {
+        scope.launch {
             _isLoading.value = true
             val newCount = repository.incrementCount()
             _count.value = newCount
@@ -42,7 +45,7 @@ class HomeScreenModel(
     }
 
     fun decrement() {
-        screenModelScope.launch {
+        scope.launch {
             _isLoading.value = true
             val newCount = repository.decrementCount()
             _count.value = newCount
@@ -50,8 +53,5 @@ class HomeScreenModel(
         }
     }
 
-    override fun onDispose() {
-        super.onDispose()
-        println("HomeScreenModel disposed")
-    }
+    override fun onDestroy() {}
 }

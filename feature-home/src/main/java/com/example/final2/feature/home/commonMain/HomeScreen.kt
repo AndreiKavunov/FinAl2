@@ -17,62 +17,48 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.model.rememberScreenModel
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.koin.getScreenModel
-import cafe.adriel.voyager.koin.koinScreenModel
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
-import org.koin.java.KoinJavaComponent.getKoin
 
-class HomeScreen : Screen {
-    @Composable
-    override fun Content() {
-        // Жизненный цикл ScreenModel привязан к этому экрану
-        val viewModel = koinScreenModel<HomeScreenModel>()
-        val count by viewModel.count.collectAsState()
-        val isLoading by viewModel.isLoading.collectAsState()
+@Composable
+fun HomeContent(component: HomeComponent) {
+    val count by component.count.collectAsState()
+    val isLoading by component.isLoading.collectAsState()
 
-        val navigator = LocalNavigator.currentOrThrow
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Count: $count",
+            style = MaterialTheme.typography.headlineLarge
+        )
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (isLoading) {
+            CircularProgressIndicator()
+        }
+
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                text = "Count: $count",
-                style = MaterialTheme.typography.headlineLarge
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            if (isLoading) {
-                CircularProgressIndicator()
+            Button(onClick = { component.decrement() }) {
+                Text("-")
             }
 
-            Row(
-                modifier = Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Button(onClick = { viewModel.decrement() }) {
-                    Text("-")
-                }
-
-                Button(onClick = { viewModel.increment() }) {
-                    Text("+")
-                }
+            Button(onClick = { component.increment() }) {
+                Text("+")
             }
+        }
 
-            Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
-            Button(
-                onClick = {
-                    navigator.push(DetailsScreen(itemId = count))
-                }
-            ) {
-                Text("Go to Details")
-            }
+        Button(
+            onClick = { component.onNavigateToDetails() }
+        ) {
+            Text("Go to Details")
         }
     }
 }
+

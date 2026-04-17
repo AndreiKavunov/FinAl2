@@ -12,101 +12,84 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 
-class Screen2A : Screen {
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+@Composable
+fun Screen2AContent(component: Screen2AComponent) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "2A",
+            style = MaterialTheme.typography.headlineLarge
+        )
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "2A",
-                style = MaterialTheme.typography.headlineLarge
-            )
+        Spacer(modifier = Modifier.height(32.dp))
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(onClick = { navigator.push(Screen2B()) }) {
-                Text("Go to 2B")
-            }
+        Button(onClick = { component.onNavigateToScreen2B() }) {
+            Text("Go to 2B")
         }
     }
 }
 
-class Screen2B : Screen {
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+@Composable
+fun Screen2BContent(component: Screen2BComponent) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "2B",
+            style = MaterialTheme.typography.headlineLarge
+        )
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "2B",
-                style = MaterialTheme.typography.headlineLarge
-            )
+        Spacer(modifier = Modifier.height(32.dp))
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(onClick = { navigator.pop() }) {
-                Text("Back to 2A")
-            }
-        }
-    }
-}
-class Screen3A : Screen {
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
-
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "3A",
-                style = MaterialTheme.typography.headlineLarge
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(onClick = { navigator.push(Screen3B()) }) {
-                Text("Go to 3B")
-            }
+        Button(onClick = { component.onBack() }) {
+            Text("Back to 2A")
         }
     }
 }
 
-class Screen3B : Screen {
-    @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+@Composable
+fun Screen3AContent(component: Screen3AComponent) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "3A",
+            style = MaterialTheme.typography.headlineLarge
+        )
 
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "3B",
-                style = MaterialTheme.typography.headlineLarge
-            )
+        Spacer(modifier = Modifier.height(32.dp))
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(onClick = { navigator.pop() }) {
-                Text("Back to 3A")
-            }
+        Button(onClick = { component.onNavigateToScreen3B() }) {
+            Text("Go to 3B")
         }
     }
 }
+
+@Composable
+fun Screen3BContent(component: Screen3BComponent) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "3B",
+            style = MaterialTheme.typography.headlineLarge
+        )
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(onClick = { component.onBack() }) {
+            Text("Back to 3A")
+        }
+    }
+}
+
